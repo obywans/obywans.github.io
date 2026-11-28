@@ -3,67 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
-<title>obywans · 2027</title>
+<title>obywans</title>
 <meta name="description" content="A fan page counting down to the next Star Wars adventure, 2027. Free and open projects by obywans.">
 <meta name="theme-color" content="#02030a">
 <style>
-:root{--bg:#02030a;--fg:#e9ecf5;--mut:#9aa3b8;--gold:#ffd24a;--acc:#4aa8ff;color-scheme:dark}
+:root{--bg:#070a16;--fg:#efe6d2;--mut:#aaa088;--gold:#e6c46f;--acc:#4aa8ff;--card:rgba(26,19,14,.84);--line:#4d3b2a;--btnfg:#041322;color-scheme:dark}
+:root[data-theme="light"]{--bg:#efe3cc;--fg:#2d2112;--mut:#6b5a3a;--gold:#7a5712;--acc:#1f64b8;--card:rgba(251,243,222,.9);--line:#b79d6a;--btnfg:#fff;color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme]){--bg:#efe3cc;--fg:#2d2112;--mut:#6b5a3a;--gold:#7a5712;--acc:#1f64b8;--card:rgba(251,243,222,.9);--line:#b79d6a;--btnfg:#fff;color-scheme:light}}
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{margin:0;min-height:100vh;font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);text-align:center;padding:2.5rem 1.2rem 3rem;position:relative;overflow-x:hidden;
- background:radial-gradient(ellipse at 50% 120%,#13204a 0,transparent 60%),radial-gradient(ellipse at 80% -10%,#1b1038 0,transparent 55%),var(--bg)}
-/* Stars: three layers of dots, drawn with gradients only. */
+body{margin:0;min-height:100vh;font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);text-align:center;padding:2.2rem 1.2rem 3rem;position:relative;overflow-x:hidden;background:linear-gradient(#070a16 0,#0b1226 55%,#2a1a12 100%) fixed}
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+/* Night on Tatooine: stars, two suns low on the horizon, dunes. */
 body::before{background:
- radial-gradient(1px 1px at 8% 12%,#fff,transparent),radial-gradient(1px 1px at 22% 68%,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 35% 30%,#fff,transparent),
- radial-gradient(1px 1px at 48% 82%,#fff,transparent),radial-gradient(1px 1px at 61% 18%,#ffeccb,transparent),radial-gradient(1.5px 1.5px at 74% 54%,#fff,transparent),
- radial-gradient(1px 1px at 86% 76%,#cfe0ff,transparent),radial-gradient(1px 1px at 93% 26%,#fff,transparent),radial-gradient(1px 1px at 14% 90%,#fff,transparent),radial-gradient(1px 1px at 56% 46%,#fff,transparent)}
+ radial-gradient(1px 1px at 8% 12%,#fff,transparent),radial-gradient(1px 1px at 22% 38%,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 35% 20%,#fff,transparent),
+ radial-gradient(1px 1px at 48% 46%,#fff,transparent),radial-gradient(1px 1px at 61% 14%,#ffeccb,transparent),radial-gradient(1.5px 1.5px at 74% 32%,#fff,transparent),
+ radial-gradient(1px 1px at 86% 40%,#cfe0ff,transparent),radial-gradient(1px 1px at 93% 18%,#fff,transparent),radial-gradient(1px 1px at 14% 52%,#fff,transparent),radial-gradient(1px 1px at 4% 28%,#fff,transparent),radial-gradient(1px 1px at 56% 8%,#fff,transparent)}
 body::after{background:
- radial-gradient(1px 1px at 4% 44%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#fff,transparent),radial-gradient(1px 1px at 41% 58%,#cfe0ff,transparent),
- radial-gradient(1px 1px at 67% 92%,#fff,transparent),radial-gradient(1px 1px at 79% 6%,#fff,transparent),radial-gradient(1px 1px at 96% 62%,#ffeccb,transparent),radial-gradient(1px 1px at 18% 36%,#fff,transparent)}
+ radial-gradient(circle at 84% 86%,#ffd9a0 0 2.2%,rgba(255,190,110,.45) 3.6%,transparent 9%),
+ radial-gradient(circle at 74% 90%,#fff0cf 0 1.3%,rgba(255,225,170,.4) 2.4%,transparent 6%),
+ radial-gradient(ellipse 80% 14% at 30% 104%,#1c110b 0 98%,transparent 100%),radial-gradient(ellipse 90% 12% at 85% 106%,#26170e 0 98%,transparent 100%)}
+:root[data-theme="light"] body{background:radial-gradient(circle at 80% 12%,#ffe2a1 0,transparent 36%),linear-gradient(#f4e8c9,#e6d5ab) fixed}
+:root[data-theme="light"] body::before,:root[data-theme="light"] body::after{display:none}
+@media (prefers-color-scheme:light){:root:not([data-theme]) body{background:radial-gradient(circle at 80% 12%,#ffe2a1 0,transparent 36%),linear-gradient(#f4e8c9,#e6d5ab) fixed}:root:not([data-theme]) body::before,:root:not([data-theme]) body::after{display:none}}
 main{max-width:46rem;margin:0 auto}
-.kicker{margin:0;color:var(--acc);font:italic .95rem Georgia,serif;letter-spacing:.08em}
-h1{margin:.5rem 0 .2rem;font:800 clamp(2.4rem,9vw,4.6rem)/1 Georgia,"Times New Roman",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-shadow:0 2px 0 #7a5a00}
-.sub{margin:0;color:var(--fg);font:600 clamp(1rem,3vw,1.3rem) Georgia,serif;letter-spacing:.3em;text-transform:uppercase}
-.date{margin:1.4rem 0 .6rem;color:var(--mut)}
-.date b{color:var(--fg)}
+.dedic{margin:0;color:var(--gold);font:italic .95rem Georgia,serif;letter-spacing:.1em}
+.dedic::before,.dedic::after{content:"◆";margin:0 .7em;font-size:.6em;vertical-align:middle;font-style:normal;opacity:.85}
+h1{margin:.3rem 0 .8rem;font:700 clamp(1.8rem,6vw,2.7rem)/1.15 Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 14px rgba(74,168,255,.22)}
+:root[data-theme="light"] h1{text-shadow:none}
+.saber{height:9px;width:min(520px,84%);margin:.2rem auto 1.4rem;border-radius:5px 3px 3px 5px;background:linear-gradient(90deg,#7e8798 0 5%,#2b303b 5% 6.2%,#7e8798 6.2% 10%,#fff 10%,#9bd0ff 55%,var(--acc));box-shadow:0 0 5px var(--acc),0 0 14px var(--acc);transform-origin:left center}
+:root[data-theme="light"] .saber{box-shadow:0 0 3px var(--acc)}
+.tag{color:var(--mut);margin:.2rem 0 0}
+.kicker{margin:2rem 0 0;color:var(--acc);font:italic .95rem Georgia,serif;letter-spacing:.08em}
+h2.film{margin:.3rem 0 .1rem;font:800 clamp(2rem,8vw,3.8rem)/1 Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.sub{margin:0;font:600 clamp(.95rem,3vw,1.2rem) Georgia,serif;letter-spacing:.3em;text-transform:uppercase}
+.date{margin:1rem 0 .5rem;color:var(--mut)}.date b{color:var(--fg)}
 .count{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0 .4rem}
-.count div{min-width:5rem;padding:.7rem .6rem;border:1px solid #2b3358;border-top:2px solid var(--acc);border-radius:6px;background:rgba(10,14,34,.7)}
-.count strong{display:block;font:700 2rem/1.1 Georgia,serif;color:var(--fg);font-variant-numeric:tabular-nums}
+.count div{position:relative;min-width:5rem;padding:.7rem .6rem;border:1px solid var(--line);border-top:2px solid var(--acc);border-radius:6px;background:var(--card)}
+.count strong{display:block;font:700 2rem/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
 .count span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 .note{font-size:.8rem;color:var(--mut);margin:.4rem 0 0}
-.saber{height:6px;width:min(300px,70%);margin:2rem auto 0;border-radius:4px;background:linear-gradient(90deg,#8a93a3 0 9%,#fff 9%,#9bd0ff 55%,var(--acc))}
 h2{margin:2.4rem 0 .9rem;font:700 .85rem Georgia,serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
 .projects{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;text-align:left}
-.projects a{display:block;padding:.9rem 1.1rem;border:1px solid #2b3358;border-left:4px solid var(--acc);border-radius:6px 10px 10px 6px;background:rgba(10,14,34,.75);color:var(--fg);text-decoration:none;transition:border-color .18s,transform .12s}
-.projects a:hover{border-color:var(--gold);transform:translateY(-1px)}
+.projects li{position:relative}
+.projects a{display:block;padding:.9rem 1.1rem;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px 10px 10px 6px;background:var(--card);color:var(--fg);text-decoration:none;transition:border-color .18s,transform .12s}
+.projects li::before,.projects li::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;border:0 solid var(--gold);opacity:.8}
+.projects li::before{top:-1px;right:-1px;border-top-width:2px;border-right-width:2px;border-top-right-radius:10px}
+.projects li::after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:10px}
+.projects a:hover{border-color:var(--acc);transform:translateY(-1px)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .projects strong{display:block;font:700 1.1rem Georgia,serif;color:var(--gold)}
 .projects span{color:var(--mut);font-size:.92rem}
-.lang{margin-top:2rem;display:flex;gap:.5rem;justify-content:center}
-.lang button{font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:6px;border:1px solid var(--mut);background:transparent;color:var(--fg);cursor:pointer}
-.lang button[aria-pressed="true"]{border-color:var(--acc);color:var(--gold);font-weight:700}
-footer{margin-top:1.6rem;color:var(--mut);font-size:.78rem;max-width:36rem;margin-inline:auto}
+.tools{margin-top:2rem;display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap}
+.tools nav{display:flex;gap:.5rem}
+.tools button{font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:6px;border:1px solid var(--mut);background:transparent;color:var(--fg);cursor:pointer}
+.tools button[aria-pressed="true"]{border-color:var(--acc);color:var(--gold);font-weight:700}
+footer{margin:1.6rem auto 0;max-width:36rem;color:var(--mut);font-size:.78rem}
+footer::before{content:"◆  ◆  ◆";display:block;color:var(--gold);opacity:.6;letter-spacing:.5em;font-size:.55rem;margin-bottom:.7rem}
 @media (prefers-reduced-motion:no-preference){
- .kicker,h1,.sub,.date,.count{animation:rise .8s ease-out both}h1{animation-delay:.1s}.sub{animation-delay:.2s}.date{animation-delay:.3s}.count{animation-delay:.4s}
- body::before{animation:drift 90s linear infinite}
+ .saber{animation:ignite .9s cubic-bezier(.2,.8,.2,1) both}
+ .dedic,h1,.kicker,h2.film,.sub,.date,.count{animation:rise .8s ease-out both}
 }
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes drift{from{transform:translateY(0)}to{transform:translateY(24px)}}
+@keyframes ignite{from{transform:scaleX(.05);opacity:.6}to{transform:scaleX(1);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.projects a{transition:none}.projects a:hover{transform:none}}
 </style>
 </head>
 <body>
 <main>
+<p class="dedic" data-k="dedic">Dedicated to the master, Obi-Wan Kenobi</p>
+<h1>obywans</h1>
+<div class="saber" aria-hidden="true"></div>
+<p class="tag" data-k="tag">Free and open tools. No sign-up. No ads.</p>
+
 <p class="kicker" data-k="kicker">A new adventure is coming</p>
-<h1>Star Wars</h1>
+<h2 class="film">Star Wars</h2>
 <p class="sub">Starfighter</p>
 <p class="date"><span data-k="date">In theaters</span> <b data-k="when">May 28, 2027</b></p>
 <div class="count" role="timer" aria-label="Countdown"><div><strong id="d">--</strong><span data-k="days">days</span></div><div><strong id="h">--</strong><span data-k="hours">hours</span></div><div><strong id="m">--</strong><span data-k="mins">min</span></div><div><strong id="s">--</strong><span data-k="secs">sec</span></div></div>
 <p class="note" data-k="note">Date announced by Lucasfilm. It can change.</p>
-<div class="saber" aria-hidden="true"></div>
 
 <h2 data-k="projects">Projects</h2>
 <ul class="projects">
@@ -74,15 +94,15 @@ footer{margin-top:1.6rem;color:var(--mut);font-size:.78rem;max-width:36rem;margi
 </ul>
 <p class="note"><a href="https://github.com/obywans" style="color:var(--acc)" data-k="all">All projects on GitHub</a></p>
 
-<nav class="lang" aria-label="Language"><button type="button" data-l="es">Español</button><button type="button" data-l="en">English</button><button type="button" data-l="ro">Română</button></nav>
+<div class="tools"><nav aria-label="Language"><button type="button" data-l="es">Español</button><button type="button" data-l="en">English</button><button type="button" data-l="ro">Română</button></nav><nav aria-label="Theme"><button type="button" data-t="dark" data-k="dark">The Jedi Master</button><button type="button" data-t="light" data-k="light">The Jedi robe</button></nav></div>
 <footer data-k="fan">A fan page. Not affiliated with Lucasfilm or Disney. Star Wars and its titles belong to their owners.</footer>
 </main>
 <script>
 var END=new Date("2027-05-28T00:00:00");
 var T={
- es:{kicker:"Una nueva aventura se acerca",date:"En cines el",when:"28 de mayo de 2027",days:"días",hours:"horas",mins:"min",secs:"seg",note:"Fecha anunciada por Lucasfilm. Puede cambiar.",projects:"Proyectos",p1:"Traduce, edita y convierte subtítulos. Aplicación web y extensión de VLC.",p2:"Una skill de calidad de escritura para asistentes de IA. Texto más claro, con los mismos hechos y la misma voz.",p3:"Borrador de una web institucional para un proyecto de infraestructura de datos.",p4:"Maqueta de una interfaz de control para el mismo proyecto de infraestructura de datos.",all:"Todos los proyectos en GitHub",fan:"Página de fan. Sin relación con Lucasfilm ni Disney. Star Wars y sus títulos pertenecen a sus dueños."},
- en:{kicker:"A new adventure is coming",date:"In theaters",when:"May 28, 2027",days:"days",hours:"hours",mins:"min",secs:"sec",note:"Date announced by Lucasfilm. It can change.",projects:"Projects",p1:"Translate, edit and convert subtitles. Web app and VLC extension.",p2:"A writing-quality skill for AI assistants. Clearer text, same facts and voice.",p3:"Draft of an institutional website for a data infrastructure project.",p4:"A control-interface mockup for the same data infrastructure project.",all:"All projects on GitHub",fan:"A fan page. Not affiliated with Lucasfilm or Disney. Star Wars and its titles belong to their owners."},
- ro:{kicker:"O nouă aventură se apropie",date:"În cinematografe pe",when:"28 mai 2027",days:"zile",hours:"ore",mins:"min",secs:"sec",note:"Data anunțată de Lucasfilm. Se poate schimba.",projects:"Proiecte",p1:"Traduce, editează și convertește subtitrări. Aplicație web și extensie VLC.",p2:"O abilitate (skill) de calitate a scrisului pentru asistenți AI. Text mai clar, cu aceleași fapte și aceeași voce.",p3:"Ciornă a unui site instituțional pentru un proiect de infrastructură de date.",p4:"Machetă a unei interfețe de control pentru același proiect de infrastructură de date.",all:"Toate proiectele pe GitHub",fan:"Pagină de fan. Fără legătură cu Lucasfilm sau Disney. Star Wars și titlurile sale aparțin proprietarilor."}
+ es:{dedic:"Dedicado al maestro Obi-Wan Kenobi",tag:"Herramientas libres y gratuitas. Sin registro. Sin publicidad.",dark:"El maestro Jedi",light:"La túnica Jedi",kicker:"Una nueva aventura se acerca",date:"En cines el",when:"28 de mayo de 2027",days:"días",hours:"horas",mins:"min",secs:"seg",note:"Fecha anunciada por Lucasfilm. Puede cambiar.",projects:"Proyectos",p1:"Traduce, edita y convierte subtítulos. Aplicación web y extensión de VLC.",p2:"Una skill de calidad de escritura para asistentes de IA. Texto más claro, con los mismos hechos y la misma voz.",p3:"Borrador de una web institucional para un proyecto de infraestructura de datos.",p4:"Maqueta de una interfaz de control para el mismo proyecto de infraestructura de datos.",all:"Todos los proyectos en GitHub",fan:"Página de fan. Sin relación con Lucasfilm ni Disney. Star Wars y sus títulos pertenecen a sus dueños."},
+ en:{dedic:"Dedicated to the master, Obi-Wan Kenobi",tag:"Free and open tools. No sign-up. No ads.",dark:"The Jedi Master",light:"The Jedi robe",kicker:"A new adventure is coming",date:"In theaters",when:"May 28, 2027",days:"days",hours:"hours",mins:"min",secs:"sec",note:"Date announced by Lucasfilm. It can change.",projects:"Projects",p1:"Translate, edit and convert subtitles. Web app and VLC extension.",p2:"A writing-quality skill for AI assistants. Clearer text, same facts and voice.",p3:"Draft of an institutional website for a data infrastructure project.",p4:"A control-interface mockup for the same data infrastructure project.",all:"All projects on GitHub",fan:"A fan page. Not affiliated with Lucasfilm or Disney. Star Wars and its titles belong to their owners."},
+ ro:{dedic:"Dedicat maestrului Obi-Wan Kenobi",tag:"Instrumente libere și gratuite. Fără înregistrare. Fără reclame.",dark:"Maestrul Jedi",light:"Roba Jedi",kicker:"O nouă aventură se apropie",date:"În cinematografe pe",when:"28 mai 2027",days:"zile",hours:"ore",mins:"min",secs:"sec",note:"Data anunțată de Lucasfilm. Se poate schimba.",projects:"Proiecte",p1:"Traduce, editează și convertește subtitrări. Aplicație web și extensie VLC.",p2:"O abilitate (skill) de calitate a scrisului pentru asistenți AI. Text mai clar, cu aceleași fapte și aceeași voce.",p3:"Ciornă a unui site instituțional pentru un proiect de infrastructură de date.",p4:"Machetă a unei interfețe de control pentru același proiect de infrastructură de date.",all:"Toate proiectele pe GitHub",fan:"Pagină de fan. Fără legătură cu Lucasfilm sau Disney. Star Wars și titlurile sale aparțin proprietarilor."}
 };
 function setLang(l){
   document.documentElement.lang=l;
@@ -98,6 +118,10 @@ var q=(location.search.match(/[?&]lang=(es|en|ro)/)||[])[1];
 var n=(navigator.language||"en").slice(0,2);
 setLang(q||(T[n]?n:"en"));
 document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-t]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===t))});try{localStorage.setItem("theme",t)}catch(e){}}
+var st;try{st=localStorage.getItem("theme")}catch(e){}
+setTheme(st||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
+document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){setTheme(b.dataset.t)}});
 tick();setInterval(tick,1000);
 </script>
 </body>
