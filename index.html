@@ -20,6 +20,15 @@ p{color:var(--mut);margin:.4rem 0}
 a.btn{display:inline-block;margin:1.4rem 0 .6rem;padding:.7rem 1.4rem;border-radius:8px;background:var(--acc);color:var(--btnfg);font-weight:700;text-decoration:none}
 a.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .lang{margin-top:1.2rem;display:flex;gap:.5rem;justify-content:center}.lang button{font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:6px;border:1px solid var(--mut);background:transparent;color:var(--fg);cursor:pointer}.lang button[aria-pressed="true"]{border-color:var(--acc);color:var(--gold);font-weight:700}.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h2{font:700 .85rem Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:1.6rem 0 .8rem}
+.projects{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;text-align:left}
+.projects a{display:block;padding:.9rem 1.1rem;border:1px solid var(--mut);border-left:4px solid var(--acc);border-radius:6px 10px 10px 6px;background:rgba(0,0,0,.25);color:var(--fg);text-decoration:none;transition:border-color .18s,transform .12s}
+@media (prefers-color-scheme:light){.projects a{background:rgba(255,250,240,.7)}}
+.projects a:hover{border-color:var(--acc);transform:translateY(-1px)}
+.projects a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.projects strong{display:block;font:700 1.1rem Georgia,serif;color:var(--gold)}
+.projects span{color:var(--mut);font-size:.92rem}
+@media (prefers-reduced-motion:reduce){.projects a{transition:none}.projects a:hover{transform:none}}
 small{display:block;margin-top:2rem;color:var(--mut);font-size:.8rem}
 </style>
 </head>
@@ -29,16 +38,19 @@ small{display:block;margin-top:2rem;color:var(--mut);font-size:.8rem}
 <h1>obywans</h1>
 <div class="saber" aria-hidden="true"></div>
 <p data-k="tag">Free and open tools. No sign-up. No ads.</p>
-<a class="btn" href="https://obywans.github.io/subtitle-hub/">SubtitleHub</a>
-<p data-k="desc">Translate, edit and convert subtitles. Web app and VLC extension.</p>
+<h2 data-k="projects">Projects</h2>
+<ul class="projects">
+<li><a href="https://obywans.github.io/subtitle-hub/"><strong>SubtitleHub</strong><span data-k="p1">Translate, edit and convert subtitles. Web app and VLC extension.</span></a></li>
+<li><a href="https://github.com/obywans/human-touch"><strong>HumanTouch</strong><span data-k="p2">A writing-quality skill for AI assistants. Clearer text, same facts and voice.</span></a></li>
+</ul>
 <small data-k="fan">Hello there! A fan tribute. Not affiliated with Lucasfilm or Disney.</small>
 <nav class="lang" aria-label="Language"><button type="button" data-l="es">Español</button><button type="button" data-l="en">English</button><button type="button" data-l="ro">Română</button></nav>
 </main>
 <script>
 var T={
- es:{dedic:"Dedicado al maestro Obi-Wan Kenobi",tag:"Herramientas libres y gratuitas. Sin registro. Sin publicidad.",desc:"Traduce, edita y convierte subtítulos. Aplicación web y extensión de VLC.",fan:"Hello there! Un homenaje de fan. Sin relación con Lucasfilm ni Disney."},
- en:{dedic:"Dedicated to the master, Obi-Wan Kenobi",tag:"Free and open tools. No sign-up. No ads.",desc:"Translate, edit and convert subtitles. Web app and VLC extension.",fan:"Hello there! A fan tribute. Not affiliated with Lucasfilm or Disney."},
- ro:{dedic:"Dedicat maestrului Obi-Wan Kenobi",tag:"Instrumente libere și gratuite. Fără înregistrare. Fără reclame.",desc:"Traduce, editează și convertește subtitrări. Aplicație web și extensie VLC.",fan:"Hello there! Un omagiu de fan. Fără legătură cu Lucasfilm sau Disney."}
+ es:{dedic:"Dedicado al maestro Obi-Wan Kenobi",projects:"Proyectos",p1:"Traduce, edita y convierte subtítulos. Aplicación web y extensión de VLC.",p2:"Una skill de calidad de escritura para asistentes de IA. Texto más claro, con los mismos hechos y la misma voz.",tag:"Herramientas libres y gratuitas. Sin registro. Sin publicidad.",desc:"Traduce, edita y convierte subtítulos. Aplicación web y extensión de VLC.",fan:"Hello there! Un homenaje de fan. Sin relación con Lucasfilm ni Disney."},
+ en:{dedic:"Dedicated to the master, Obi-Wan Kenobi",projects:"Projects",p1:"Translate, edit and convert subtitles. Web app and VLC extension.",p2:"A writing-quality skill for AI assistants. Clearer text, same facts and voice.",tag:"Free and open tools. No sign-up. No ads.",desc:"Translate, edit and convert subtitles. Web app and VLC extension.",fan:"Hello there! A fan tribute. Not affiliated with Lucasfilm or Disney."},
+ ro:{dedic:"Dedicat maestrului Obi-Wan Kenobi",projects:"Proiecte",p1:"Traduce, editează și convertește subtitrări. Aplicație web și extensie VLC.",p2:"O abilitate (skill) de calitate a scrisului pentru asistenți AI. Text mai clar, cu aceleași fapte și aceeași voce.",tag:"Instrumente libere și gratuite. Fără înregistrare. Fără reclame.",desc:"Traduce, editează și convertește subtitrări. Aplicație web și extensie VLC.",fan:"Hello there! Un omagiu de fan. Fără legătură cu Lucasfilm sau Disney."}
 };
 function setLang(l){
   document.documentElement.lang=l;
