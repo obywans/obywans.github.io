@@ -3,64 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<title>obywans</title>
-<meta name="description" content="Free and open tools. Dedicated to the master, Obi-Wan Kenobi.">
+<title>obywans · 2027</title>
+<meta name="description" content="A fan page counting down to the next Star Wars adventure, 2027. Free and open projects by obywans.">
+<meta name="theme-color" content="#02030a">
 <style>
-:root{color-scheme:dark light;--bg:#070a16;--fg:#efe6d2;--mut:#aaa088;--gold:#e6c46f;--acc:#4aa8ff;--btnfg:#041322}
-@media (prefers-color-scheme:light){:root{--bg:#efe3cc;--fg:#2d2112;--mut:#6b5a3a;--gold:#7a5712;--acc:#1f64b8}}
+:root{--bg:#02030a;--fg:#e9ecf5;--mut:#9aa3b8;--gold:#ffd24a;--acc:#4aa8ff;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem;font:1rem/1.6 system-ui,sans-serif;color:var(--fg);background:linear-gradient(#070a16,#0b1226 55%,#2a1a12) fixed}
-@media (prefers-color-scheme:light){body{background:linear-gradient(#f4e8c9,#e6d5ab) fixed}:root{--btnfg:#fff}}
-main{max-width:34rem}
-.dedic{color:var(--gold);font:italic .95rem Georgia,serif;letter-spacing:.1em;margin:0}
-h1{font:700 clamp(1.8rem,6vw,2.6rem)/1.2 Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:.3rem 0 .8rem}
-.saber{height:8px;width:min(360px,80%);margin:1rem auto 1.6rem;border-radius:5px;background:linear-gradient(90deg,#8a93a3 0 9%,#fff 9%,#7cc4ff 55%,var(--acc));box-shadow:0 0 12px var(--acc)}
-p{color:var(--mut);margin:.4rem 0}
-a.btn{display:inline-block;margin:1.4rem 0 .6rem;padding:.7rem 1.4rem;border-radius:8px;background:var(--acc);color:var(--btnfg);font-weight:700;text-decoration:none}
-a.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.lang{margin-top:1.2rem;display:flex;gap:.5rem;justify-content:center}.lang button{font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:6px;border:1px solid var(--mut);background:transparent;color:var(--fg);cursor:pointer}.lang button[aria-pressed="true"]{border-color:var(--acc);color:var(--gold);font-weight:700}.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-h2{font:700 .85rem Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:1.6rem 0 .8rem}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);text-align:center;padding:2.5rem 1.2rem 3rem;position:relative;overflow-x:hidden;
+ background:radial-gradient(ellipse at 50% 120%,#13204a 0,transparent 60%),radial-gradient(ellipse at 80% -10%,#1b1038 0,transparent 55%),var(--bg)}
+/* Stars: three layers of dots, drawn with gradients only. */
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+body::before{background:
+ radial-gradient(1px 1px at 8% 12%,#fff,transparent),radial-gradient(1px 1px at 22% 68%,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 35% 30%,#fff,transparent),
+ radial-gradient(1px 1px at 48% 82%,#fff,transparent),radial-gradient(1px 1px at 61% 18%,#ffeccb,transparent),radial-gradient(1.5px 1.5px at 74% 54%,#fff,transparent),
+ radial-gradient(1px 1px at 86% 76%,#cfe0ff,transparent),radial-gradient(1px 1px at 93% 26%,#fff,transparent),radial-gradient(1px 1px at 14% 90%,#fff,transparent),radial-gradient(1px 1px at 56% 46%,#fff,transparent)}
+body::after{background:
+ radial-gradient(1px 1px at 4% 44%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#fff,transparent),radial-gradient(1px 1px at 41% 58%,#cfe0ff,transparent),
+ radial-gradient(1px 1px at 67% 92%,#fff,transparent),radial-gradient(1px 1px at 79% 6%,#fff,transparent),radial-gradient(1px 1px at 96% 62%,#ffeccb,transparent),radial-gradient(1px 1px at 18% 36%,#fff,transparent)}
+main{max-width:46rem;margin:0 auto}
+.kicker{margin:0;color:var(--acc);font:italic .95rem Georgia,serif;letter-spacing:.08em}
+h1{margin:.5rem 0 .2rem;font:800 clamp(2.4rem,9vw,4.6rem)/1 Georgia,"Times New Roman",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-shadow:0 2px 0 #7a5a00}
+.sub{margin:0;color:var(--fg);font:600 clamp(1rem,3vw,1.3rem) Georgia,serif;letter-spacing:.3em;text-transform:uppercase}
+.date{margin:1.4rem 0 .6rem;color:var(--mut)}
+.date b{color:var(--fg)}
+.count{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0 .4rem}
+.count div{min-width:5rem;padding:.7rem .6rem;border:1px solid #2b3358;border-top:2px solid var(--acc);border-radius:6px;background:rgba(10,14,34,.7)}
+.count strong{display:block;font:700 2rem/1.1 Georgia,serif;color:var(--fg);font-variant-numeric:tabular-nums}
+.count span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.note{font-size:.8rem;color:var(--mut);margin:.4rem 0 0}
+.saber{height:6px;width:min(300px,70%);margin:2rem auto 0;border-radius:4px;background:linear-gradient(90deg,#8a93a3 0 9%,#fff 9%,#9bd0ff 55%,var(--acc))}
+h2{margin:2.4rem 0 .9rem;font:700 .85rem Georgia,serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
 .projects{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;text-align:left}
-.projects a{display:block;padding:.9rem 1.1rem;border:1px solid var(--mut);border-left:4px solid var(--acc);border-radius:6px 10px 10px 6px;background:rgba(0,0,0,.25);color:var(--fg);text-decoration:none;transition:border-color .18s,transform .12s}
-@media (prefers-color-scheme:light){.projects a{background:rgba(255,250,240,.7)}}
-.projects a:hover{border-color:var(--acc);transform:translateY(-1px)}
-.projects a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.projects a{display:block;padding:.9rem 1.1rem;border:1px solid #2b3358;border-left:4px solid var(--acc);border-radius:6px 10px 10px 6px;background:rgba(10,14,34,.75);color:var(--fg);text-decoration:none;transition:border-color .18s,transform .12s}
+.projects a:hover{border-color:var(--gold);transform:translateY(-1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .projects strong{display:block;font:700 1.1rem Georgia,serif;color:var(--gold)}
 .projects span{color:var(--mut);font-size:.92rem}
+.lang{margin-top:2rem;display:flex;gap:.5rem;justify-content:center}
+.lang button{font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:6px;border:1px solid var(--mut);background:transparent;color:var(--fg);cursor:pointer}
+.lang button[aria-pressed="true"]{border-color:var(--acc);color:var(--gold);font-weight:700}
+footer{margin-top:1.6rem;color:var(--mut);font-size:.78rem;max-width:36rem;margin-inline:auto}
+@media (prefers-reduced-motion:no-preference){
+ .kicker,h1,.sub,.date,.count{animation:rise .8s ease-out both}h1{animation-delay:.1s}.sub{animation-delay:.2s}.date{animation-delay:.3s}.count{animation-delay:.4s}
+ body::before{animation:drift 90s linear infinite}
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(24px)}}
 @media (prefers-reduced-motion:reduce){.projects a{transition:none}.projects a:hover{transform:none}}
-small{display:block;margin-top:2rem;color:var(--mut);font-size:.8rem}
 </style>
 </head>
 <body>
 <main>
-<p class="dedic" data-k="dedic">Dedicated to the master, Obi-Wan Kenobi</p>
-<h1>obywans</h1>
+<p class="kicker" data-k="kicker">A new adventure is coming</p>
+<h1>Star Wars</h1>
+<p class="sub">Starfighter</p>
+<p class="date"><span data-k="date">In theaters</span> <b data-k="when">May 28, 2027</b></p>
+<div class="count" role="timer" aria-label="Countdown"><div><strong id="d">--</strong><span data-k="days">days</span></div><div><strong id="h">--</strong><span data-k="hours">hours</span></div><div><strong id="m">--</strong><span data-k="mins">min</span></div><div><strong id="s">--</strong><span data-k="secs">sec</span></div></div>
+<p class="note" data-k="note">Date announced by Lucasfilm. It can change.</p>
 <div class="saber" aria-hidden="true"></div>
-<p data-k="tag">Free and open tools. No sign-up. No ads.</p>
+
 <h2 data-k="projects">Projects</h2>
 <ul class="projects">
 <li><a href="https://obywans.github.io/subtitle-hub/"><strong>SubtitleHub</strong><span data-k="p1">Translate, edit and convert subtitles. Web app and VLC extension.</span></a></li>
 <li><a href="https://github.com/obywans/human-touch"><strong>HumanTouch</strong><span data-k="p2">A writing-quality skill for AI assistants. Clearer text, same facts and voice.</span></a></li>
+<li><a href="https://github.com/obywans/resitadata-preview"><strong>ResitaData preview</strong><span data-k="p3">Draft of an institutional website for a data infrastructure project.</span></a></li>
+<li><a href="https://github.com/obywans/repo"><strong>repo</strong><span data-k="p4">A control-interface mockup for the same data infrastructure project.</span></a></li>
 </ul>
-<small data-k="fan">Hello there! A fan tribute. Not affiliated with Lucasfilm or Disney.</small>
+<p class="note"><a href="https://github.com/obywans" style="color:var(--acc)" data-k="all">All projects on GitHub</a></p>
+
 <nav class="lang" aria-label="Language"><button type="button" data-l="es">Español</button><button type="button" data-l="en">English</button><button type="button" data-l="ro">Română</button></nav>
+<footer data-k="fan">A fan page. Not affiliated with Lucasfilm or Disney. Star Wars and its titles belong to their owners.</footer>
 </main>
 <script>
+var END=new Date("2027-05-28T00:00:00");
 var T={
- es:{dedic:"Dedicado al maestro Obi-Wan Kenobi",projects:"Proyectos",p1:"Traduce, edita y convierte subtítulos. Aplicación web y extensión de VLC.",p2:"Una skill de calidad de escritura para asistentes de IA. Texto más claro, con los mismos hechos y la misma voz.",tag:"Herramientas libres y gratuitas. Sin registro. Sin publicidad.",desc:"Traduce, edita y convierte subtítulos. Aplicación web y extensión de VLC.",fan:"Hello there! Un homenaje de fan. Sin relación con Lucasfilm ni Disney."},
- en:{dedic:"Dedicated to the master, Obi-Wan Kenobi",projects:"Projects",p1:"Translate, edit and convert subtitles. Web app and VLC extension.",p2:"A writing-quality skill for AI assistants. Clearer text, same facts and voice.",tag:"Free and open tools. No sign-up. No ads.",desc:"Translate, edit and convert subtitles. Web app and VLC extension.",fan:"Hello there! A fan tribute. Not affiliated with Lucasfilm or Disney."},
- ro:{dedic:"Dedicat maestrului Obi-Wan Kenobi",projects:"Proiecte",p1:"Traduce, editează și convertește subtitrări. Aplicație web și extensie VLC.",p2:"O abilitate (skill) de calitate a scrisului pentru asistenți AI. Text mai clar, cu aceleași fapte și aceeași voce.",tag:"Instrumente libere și gratuite. Fără înregistrare. Fără reclame.",desc:"Traduce, editează și convertește subtitrări. Aplicație web și extensie VLC.",fan:"Hello there! Un omagiu de fan. Fără legătură cu Lucasfilm sau Disney."}
+ es:{kicker:"Una nueva aventura se acerca",date:"En cines el",when:"28 de mayo de 2027",days:"días",hours:"horas",mins:"min",secs:"seg",note:"Fecha anunciada por Lucasfilm. Puede cambiar.",projects:"Proyectos",p1:"Traduce, edita y convierte subtítulos. Aplicación web y extensión de VLC.",p2:"Una skill de calidad de escritura para asistentes de IA. Texto más claro, con los mismos hechos y la misma voz.",p3:"Borrador de una web institucional para un proyecto de infraestructura de datos.",p4:"Maqueta de una interfaz de control para el mismo proyecto de infraestructura de datos.",all:"Todos los proyectos en GitHub",fan:"Página de fan. Sin relación con Lucasfilm ni Disney. Star Wars y sus títulos pertenecen a sus dueños."},
+ en:{kicker:"A new adventure is coming",date:"In theaters",when:"May 28, 2027",days:"days",hours:"hours",mins:"min",secs:"sec",note:"Date announced by Lucasfilm. It can change.",projects:"Projects",p1:"Translate, edit and convert subtitles. Web app and VLC extension.",p2:"A writing-quality skill for AI assistants. Clearer text, same facts and voice.",p3:"Draft of an institutional website for a data infrastructure project.",p4:"A control-interface mockup for the same data infrastructure project.",all:"All projects on GitHub",fan:"A fan page. Not affiliated with Lucasfilm or Disney. Star Wars and its titles belong to their owners."},
+ ro:{kicker:"O nouă aventură se apropie",date:"În cinematografe pe",when:"28 mai 2027",days:"zile",hours:"ore",mins:"min",secs:"sec",note:"Data anunțată de Lucasfilm. Se poate schimba.",projects:"Proiecte",p1:"Traduce, editează și convertește subtitrări. Aplicație web și extensie VLC.",p2:"O abilitate (skill) de calitate a scrisului pentru asistenți AI. Text mai clar, cu aceleași fapte și aceeași voce.",p3:"Ciornă a unui site instituțional pentru un proiect de infrastructură de date.",p4:"Machetă a unei interfețe de control pentru același proiect de infrastructură de date.",all:"Toate proiectele pe GitHub",fan:"Pagină de fan. Fără legătură cu Lucasfilm sau Disney. Star Wars și titlurile sale aparțin proprietarilor."}
 };
 function setLang(l){
   document.documentElement.lang=l;
   document.querySelectorAll("[data-k]").forEach(function(e){e.textContent=T[l][e.dataset.k]});
   document.querySelectorAll("[data-l]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
 }
+function tick(){
+  var ms=Math.max(0,END-new Date()),s=Math.floor(ms/1000);
+  var v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+  for(var k in v)document.getElementById(k).textContent=k==="d"?v[k]:String(v[k]).padStart(2,"0");
+}
 var q=(location.search.match(/[?&]lang=(es|en|ro)/)||[])[1];
 var n=(navigator.language||"en").slice(0,2);
 setLang(q||(T[n]?n:"en"));
 document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+tick();setInterval(tick,1000);
 </script>
 </body>
 </html>

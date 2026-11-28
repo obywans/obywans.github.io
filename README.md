@@ -1,5 +1,5 @@
 # obywans.github.io
 
-Home page (Spanish, English, Romanian) of the `obywans` account. It links to SubtitleHub: https://github.com/obywans/subtitle-hub
+Home page (Spanish, English, Romanian) of the `obywans` account. A fan page that counts down to the next Star Wars film (2027) and links to the account projects: https://github.com/obywans
 
-Dedicated to the master, Obi-Wan Kenobi. A fan tribute, not affiliated with Lucasfilm or Disney.
+Not affiliated with Lucasfilm or Disney.
