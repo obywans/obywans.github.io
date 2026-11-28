@@ -7,30 +7,48 @@
 <title>obywans</title>
 <meta name="description" content="Free and open tools. Dedicated to the master, Obi-Wan Kenobi.">
 <style>
-:root{color-scheme:dark light;--bg:#070a16;--fg:#efe6d2;--mut:#aaa088;--gold:#e6c46f;--acc:#4aa8ff}
+:root{color-scheme:dark light;--bg:#070a16;--fg:#efe6d2;--mut:#aaa088;--gold:#e6c46f;--acc:#4aa8ff;--btnfg:#041322}
 @media (prefers-color-scheme:light){:root{--bg:#efe3cc;--fg:#2d2112;--mut:#6b5a3a;--gold:#7a5712;--acc:#1f64b8}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem;font:1rem/1.6 system-ui,sans-serif;color:var(--fg);background:linear-gradient(#070a16,#0b1226 55%,#2a1a12) fixed}
-@media (prefers-color-scheme:light){body{background:linear-gradient(#f4e8c9,#e6d5ab) fixed}a.btn{color:#fff}}
+@media (prefers-color-scheme:light){body{background:linear-gradient(#f4e8c9,#e6d5ab) fixed}:root{--btnfg:#fff}}
 main{max-width:34rem}
 .dedic{color:var(--gold);font:italic .95rem Georgia,serif;letter-spacing:.1em;margin:0}
 h1{font:700 clamp(1.8rem,6vw,2.6rem)/1.2 Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:.3rem 0 .8rem}
 .saber{height:8px;width:min(360px,80%);margin:1rem auto 1.6rem;border-radius:5px;background:linear-gradient(90deg,#8a93a3 0 9%,#fff 9%,#7cc4ff 55%,var(--acc));box-shadow:0 0 12px var(--acc)}
 p{color:var(--mut);margin:.4rem 0}
-a.btn{display:inline-block;margin:1.4rem 0 .6rem;padding:.7rem 1.4rem;border-radius:8px;background:var(--acc);color:#041322;font-weight:700;text-decoration:none}
+a.btn{display:inline-block;margin:1.4rem 0 .6rem;padding:.7rem 1.4rem;border-radius:8px;background:var(--acc);color:var(--btnfg);font-weight:700;text-decoration:none}
 a.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.lang{margin-top:1.2rem;display:flex;gap:.5rem;justify-content:center}.lang button{font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:6px;border:1px solid var(--mut);background:transparent;color:var(--fg);cursor:pointer}.lang button[aria-pressed="true"]{border-color:var(--acc);color:var(--gold);font-weight:700}.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 small{display:block;margin-top:2rem;color:var(--mut);font-size:.8rem}
 </style>
 </head>
 <body>
 <main>
-<p class="dedic">Dedicated to the master, Obi-Wan Kenobi</p>
+<p class="dedic" data-k="dedic">Dedicated to the master, Obi-Wan Kenobi</p>
 <h1>obywans</h1>
 <div class="saber" aria-hidden="true"></div>
-<p>Free and open tools. No sign-up. No ads.</p>
+<p data-k="tag">Free and open tools. No sign-up. No ads.</p>
 <a class="btn" href="https://obywans.github.io/subtitle-hub/">SubtitleHub</a>
-<p>Translate, edit and convert subtitles. Web app and VLC extension.</p>
-<small>Hello there! A fan tribute. Not affiliated with Lucasfilm or Disney.</small>
+<p data-k="desc">Translate, edit and convert subtitles. Web app and VLC extension.</p>
+<small data-k="fan">Hello there! A fan tribute. Not affiliated with Lucasfilm or Disney.</small>
+<nav class="lang" aria-label="Language"><button type="button" data-l="es">Español</button><button type="button" data-l="en">English</button><button type="button" data-l="ro">Română</button></nav>
 </main>
+<script>
+var T={
+ es:{dedic:"Dedicado al maestro Obi-Wan Kenobi",tag:"Herramientas libres y gratuitas. Sin registro. Sin publicidad.",desc:"Traduce, edita y convierte subtítulos. Aplicación web y extensión de VLC.",fan:"Hello there! Un homenaje de fan. Sin relación con Lucasfilm ni Disney."},
+ en:{dedic:"Dedicated to the master, Obi-Wan Kenobi",tag:"Free and open tools. No sign-up. No ads.",desc:"Translate, edit and convert subtitles. Web app and VLC extension.",fan:"Hello there! A fan tribute. Not affiliated with Lucasfilm or Disney."},
+ ro:{dedic:"Dedicat maestrului Obi-Wan Kenobi",tag:"Instrumente libere și gratuite. Fără înregistrare. Fără reclame.",desc:"Traduce, editează și convertește subtitrări. Aplicație web și extensie VLC.",fan:"Hello there! Un omagiu de fan. Fără legătură cu Lucasfilm sau Disney."}
+};
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-k]").forEach(function(e){e.textContent=T[l][e.dataset.k]});
+  document.querySelectorAll("[data-l]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
+}
+var q=(location.search.match(/[?&]lang=(es|en|ro)/)||[])[1];
+var n=(navigator.language||"en").slice(0,2);
+setLang(q||(T[n]?n:"en"));
+document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+</script>
 </body>
 </html>
