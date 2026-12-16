@@ -1,0 +1,38 @@
+name: Check project cards
+# Checks that every public project has a card and a live page. Opens an issue when one is missing.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      extra_repos:
+        description: "Test only: names that must fail the check"
+        required: false
+        default: ""
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check cards and pages
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXTRA_REPOS: ${{ inputs.extra_repos }}
+        run: bash .github/check_cards.sh | tee "$RUNNER_TEMP/report.txt"; exit "${PIPESTATUS[0]}"
+      - name: Open an issue if something is missing
+        if: failure() && steps.check.conclusion == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Project cards need attention"
+          if [ -n "$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')" ]; then
+            echo "An issue is already open."; exit 0
+          fi
+          { cat "$RUNNER_TEMP/report.txt"; echo; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > "$RUNNER_TEMP/body.md"
+          gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
